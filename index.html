@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <title>Pearn Site</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#7a00ff">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Pearn">
+  <link rel="apple-touch-icon" href="IMG-20261212-WA1421.jpg">
+  <!-- Link Preview -->
+<meta name="description" content="Read blogs, become a blogger, and learn how to earn with Pearn.">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pearn">
+<meta property="og:title" content="Pearn - Read, Blog & Earn">
+<meta property="og:description" content="Read blogs, become a blogger, and learn how to earn with Pearn. Join our WhatsApp channel to learn more.">
+<meta property="og:url" content="https://YOUR-PEARN-LINK-HERE/">
+<meta property="og:image" content="https://YOUR-PEARN-LINK-HERE/IMG-20261212-WA1421.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pearn - Read, Blog & Earn">
+<meta name="twitter:description" content="Read blogs, become a blogger, and learn how to earn with Pearn.">
+<meta name="twitter:image" content="https://YOUR-PEARN-LINK-HERE/IMG-20261212-WA1421.jpg">
+  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+  *{ box-sizing:border-box; }
+  html,body{ height:100%; margin:0; overflow:hidden; }
+  .non-active{ display:none !important; }
+  .loadpage,.app{ width:100%; height:100vh; height:100dvh; overflow:hidden; }
+  .loadpage{ background-size:cover; }
+  .load-logo{
+    background-color:hsla(235,0%,100%,.1);
+    border:1px solid hsla(235,0%,100%,.7);
+    width:250px; height:250px; border-radius:10px;
+    animation:logoFloat 2.5s ease-in-out infinite, logoGlow 2.5s ease-in-out infinite;
+  }
+  @keyframes logoFloat{ 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+  @keyframes logoGlow{ 0%,100%{box-shadow:0 0 0 rgba(255,255,255,.2)} 50%{box-shadow:0 0 35px rgba(255,255,255,.6)} }
+  .comment-sheet:not(.open), .search-overlay:not(.active){ pointer-events:none; }
+
+  .logout-btn{
+    position:absolute; top:12px; right:14px; z-index:70;
+    border:none; cursor:pointer;
+    background:#ff2d55; color:#fff; font-weight:700;
+    padding:9px 14px; border-radius:999px; font-size:14px;
+    box-shadow:0 4px 14px rgba(255,45,85,.35);
+  }
+  .logout-btn:active{ transform:scale(.96); }
+  .logout-btn i{ pointer-events:none; margin-right:5px; }
+
+  /* WELCOME OVERLAY */
+  .welcome-overlay{
+    position:fixed; inset:0; z-index:100000;
+    display:none; align-items:center; justify-content:center;
+    padding:20px; background:rgba(20,0,40,.72);
+    backdrop-filter:blur(6px);
+  }
+  .welcome-overlay.show{ display:flex; }
+  .welcome-box{
+    width:100%; max-width:380px; text-align:center;
+    background:#fff; border-radius:24px; padding:32px 22px 24px;
+    position:relative; box-shadow:0 20px 60px rgba(0,0,0,.35);
+    animation:welcomePop .35s ease;
+  }
+  @keyframes welcomePop{ from{transform:scale(.92);opacity:0} to{transform:scale(1);opacity:1} }
+  .welcome-close{
+    position:absolute; top:12px; right:12px; width:36px; height:36px;
+    border:none; border-radius:50%; background:#f1eaff; color:#6a00ff;
+    font-size:18px; cursor:pointer;
+  }
+  .welcome-box h2{ margin:0 0 10px; color:#6a00ff; font-size:28px; }
+  .welcome-box p{ margin:0 0 22px; color:#555; line-height:1.5; }
+  .welcome-btn{
+    display:flex; align-items:center; justify-content:center; gap:10px;
+    width:100%; padding:15px; margin-top:12px; border-radius:14px;
+    text-decoration:none; font-weight:800; font-size:16px; color:#fff;
+  }
+  .welcome-whatsapp{ background:#25D366; }
+  .welcome-apk{ background:linear-gradient(135deg,#7a00ff,#c400ff); }
+  .welcome-skip{
+    margin-top:16px; border:none; background:none;
+    color:#6a00ff; font-weight:700; font-size:15px; cursor:pointer;
+  }
+  </style>
+</head>
+<body>
+  <div class="loadpage">
+    <div class="load-logo" data-aos="zoom-in"><div data-aos="zoom-in"></div></div>
+  </div>
+
+  <div class="app non-active">
+    <div class="section-bar">
+
+      <div id="home-bar" class="bars">
+        <div id="home-header" class="home-header">
+          <div class="bar-logo-box"><div></div></div>
+          <button type="button" id="logout-btn" class="logout-btn"><i class="fa-solid fa-right-from-bracket"></i>Logout</button>
+          <div class="search-box">
+            <button type="button" id="search-box"><b>🔍 - search for your favorite blogs here..</b></button>
+          </div>
+          <div class="filter-row-home">
+            <select id="main-filter">
+              <option value="all">All Blogs</option>
+              <option value="education">Education</option>
+              <option value="sports">Sports</option>
+              <option value="tech">Tech</option>
+              <option value="music">Music</option>
+              <option value="entertainment">Entertainment</option>
+              <option value="lifestyle">Lifestyle</option>
+              <option value="business">Business / Earn</option>
+              <option value="news">News</option>
+              <option value="religion">Religion</option>
+            </select>
+            <select id="sub-filter"><option value="all">All Topics</option></select>
+          </div>
+        </div>
+
+        <div id="home-feed" class="home-feed">
+          <p style="text-align:center;padding:20px">Checking login... Please wait</p>
+        </div>
+      </div>
+
+      <div id="blogger-bar" class="non-active bars">
+        <div class="searching">
+          <input type="text" id="bloggers-search" placeholder="search bloggers username here">
+          <button id="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </div>
+        <div class="bloggers-space"></div>
+        <button id="join-bloggers-btn">Become a Pearn Blogger</button>
+      </div>
+
+    </div>
+
+    <div class="section-key">
+      <button id="home-key" type="button" class="keys active-key"><i class="fa-solid fa-house"></i></button>
+      <button id="blogger-key" type="button" class="keys"><i class="fa-solid fa-pen-nib"></i></button>
+    </div>
+  </div>
+
+  <!-- WELCOME OVERLAY -->
+  <div id="welcome-overlay" class="welcome-overlay">
+    <div class="welcome-box">
+      <button type="button" id="welcome-close" class="welcome-close">✕</button>
+      <h2>Welcome to Pearn 💜</h2>
+      <p>Read blogs, become a blogger, and learn how to earn with Pearn.</p>
+
+      <a class="welcome-btn welcome-whatsapp" href="https://whatsapp.com/channel/0029Vb9dAKT7tkj6qiOtap14" target="_blank" rel="noopener">
+        <i class="fa-brands fa-whatsapp"></i> Join our WhatsApp Channel
+      </a>
+
+      <a class="welcome-btn welcome-apk" href="#" target="_blank" rel="noopener">
+        <i class="fa-solid fa-download"></i> Download Pearn App
+      </a>
+
+      <button type="button" id="welcome-skip" class="welcome-skip">Continue to Pearn →</button>
+    </div>
+  </div>
+
+  <div id="comment-sheet" class="comment-sheet">
+    <div class="comment-box">
+      <div class="comment-head"><b>💬 Comments</b><button id="close-comment">✕</button></div>
+      <div id="comment-list" class="comment-list"></div>
+      <div class="comment-input-row">
+        <input id="comment-input" placeholder="Add a comment...">
+        <button id="send-comment">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="search-overlay" class="search-overlay">
+    <div class="search-top">
+      <button id="close-search" type="button"><i class="fa-solid fa-arrow-left"></i></button>
+      <input type="text" id="search-input" placeholder="Search for your favorite blogs here..">
+      <button id="clear-search" type="button"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div id="search-results" class="search-results"><div class="search-item">🔥 Trending: Sports, Music, Tech...</div></div>
+  </div>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>AOS.init({duration:1200, once:true});</script>
+  <script type="module" src="main.js?v=5"></script>
+  <script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js")
+        .then(() => console.log("Pearn PWA ready ✅"))
+        .catch((e) => console.error("SW failed", e));
+    });
+  }
+  </script>
+  <script>
+  (function(){
+    const overlay = document.getElementById("welcome-overlay");
+    const app = document.querySelector(".app");
+    let shown = false;
+
+    function showWelcome(){
+      if(shown || sessionStorage.getItem("pearnWelcomeSeen")) return;
+      shown = true;
+      overlay.classList.add("show");
+    }
+    function closeWelcome(){
+      overlay.classList.remove("show");
+      sessionStorage.setItem("pearnWelcomeSeen","1");
+    }
+
+    document.getElementById("welcome-close").onclick = closeWelcome;
+    document.getElementById("welcome-skip").onclick = closeWelcome;
+
+    const timer = setInterval(() => {
+      if(app && !app.classList.contains("non-active")){
+        clearInterval(timer);
+        setTimeout(showWelcome, 600);
+      }
+    }, 300);
+  })();
+  </script>
+</body>
+</html>

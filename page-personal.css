@@ -1,0 +1,14 @@
+.page{ max-width:720px; margin:auto; padding:14px; font-family:system-ui; }
+.page-title{ font-size:26px; text-align:center; color:#4a00a8; padding:10px 0 0; }
+.page-id-line{ text-align:center; color:#777; font-size:13px; }
+.page-select{ display:flex; flex-direction:column; gap:6px; margin:14px 0; }
+.page-select select{ padding:12px; border-radius:12px; border:1px solid #ddd; font-size:15px; }
+.page-keys{ display:flex; gap:8px; justify-content:center; margin:12px 0; }
+.key{ width:55px; height:55px; border-radius:50%; border:2px solid #6a00ff; background:#fff; font-weight:1000; font-size:20px; cursor:pointer; }
+.key.active-key{ background:#6a00ff; color:#fff; }
+.page-bars .bar{ animation:barIn .3s ease; }
+.card{ background:#fff; border:1px solid #f0e6ff; border-radius:16px; padding:14px; margin-bottom:12px; box-shadow:0 4px 14px rgba(0,0,0,.05); }
+.card input,.card textarea{ width:100%; padding:12px; border:1px solid #ddd; border-radius:12px; box-sizing:border-box; margin-bottom:10px; }
+.btn-primary{ width:100%; padding:13px; border:none; border-radius:14px; background:linear-gradient(140deg,#3b00ff,#a100ff); color:#fff; font-weight:800; font-size:16px; margin-top:8px; cursor:pointer; }
+.muted{ color:#777; font-size:13px; }
+.non-active{ display:none; }

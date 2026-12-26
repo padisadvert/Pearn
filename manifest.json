@@ -1,0 +1,16 @@
+{
+  "name": "Pearn",
+  "short_name": "Pearn",
+  "description": "Read blogs, follow Pearn bloggers, download eBooks",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#7a00ff",
+  "theme_color": "#7a00ff",
+  "icons": [
+    { "src": "/IMG-20261212-WA1421.jpg", "sizes": "192x192", "type": "image/jpg", "purpose": "any" },
+    { "src": "/IMG-20261212-WA1421.jpg", "sizes": "512x512", "type": "image/jpg", "purpose": "any" },
+    { "src": "/IMG-20261212-WA1421.jpg", "sizes": "512x512", "type": "image/jpg", "purpose": "maskable" }
+  ]
+}

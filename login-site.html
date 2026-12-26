@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pearn - Login / Sign Up</title>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    body{ background:#f6f3ff; margin:0; font-family:system-ui; }
+    .login-page{ max-width:480px; margin:auto; padding:0 0 40px; }
+    .top-nav{ position:sticky; top:0; z-index:20; background:rgba(255,255,255,.92); backdrop-filter:blur(10px); display:flex; justify-content:space-between; align-items:center; padding:12px 14px; border-bottom:1px solid #eee; }
+    .top-nav b{ font-size:18px; letter-spacing:1px; background:linear-gradient(90deg,#3b00ff,#ff00a8); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+    .top-nav span{ font-size:12px; color:#777; }
+    .cover{ height:170px; background:linear-gradient(135deg,#3b00ff,#a100ff 50%,#ff00a8); position:relative; overflow:hidden; display:flex; flex-direction:column; align-items:center; justify-content:center; color:#fff; text-align:center; }
+    .cover-circle{ position:absolute; width:220px; height:220px; border-radius:50%; background:rgba(255,255,255,.15); top:-80px; right:-40px; }
+    .cover-circle2{ position:absolute; width:140px; height:140px; border-radius:50%; background:rgba(255,255,255,.12); bottom:-50px; left:-20px; }
+    .logo-area{ width:78px; height:78px; border-radius:22px; background:#fff; display:flex; align-items:center; justify-content:center; font-size:38px; font-weight:1000; color:#6a00ff; box-shadow:0 8px 20px rgba(0,0,0,.25); position:relative; z-index:2; }
+    .cover h1{ margin:10px 0 2px; font-size:26px; position:relative; z-index:2; }
+    .cover p{ margin:0; opacity:.9; font-size:13px; position:relative; z-index:2; }
+    .switch-tabs{ display:flex; gap:8px; background:#fff; margin:-28px 12px 0; padding:6px; border-radius:30px; box-shadow:0 10px 30px rgba(0,0,0,.10); position:relative; z-index:5; }
+    .switch-tabs button{ flex:1; border:none; padding:13px; border-radius:25px; font-weight:1000; font-size:14px; cursor:pointer; background:transparent; }
+    .switch-tabs button.active{ background:linear-gradient(140deg,#3b00ff,#a100ff); color:#fff; box-shadow:0 4px 14px rgba(106,0,255,.4); }
+    .reg-box{ background:#fff; margin:12px; border-radius:22px; padding:18px; box-shadow:0 10px 30px rgba(0,0,0,.08); }
+    .reg-title{ font-size:22px; font-weight:1000; text-align:center; margin:0 0 4px; color:#111; }
+    .reg-sub{ text-align:center; color:#777; font-size:13px; margin:0 0 14px; }
+    .info{ width:100%; padding:14px 14px 14px 44px; border:1.5px solid #eee; border-radius:14px; box-sizing:border-box; margin-bottom:10px; font-size:15px; outline:none; background:#fbf7ff; }
+    .info:focus{ border-color:#6a00ff; background:#fff; }
+    .input-wrap{ position:relative; }
+    .input-wrap i{ position:absolute; left:14px; top:15px; color:#6a00ff; }
+    .row2{ display:flex; gap:10px; } .row2 .input-wrap{ flex:1; }
+    .show-pass{ position:absolute; right:12px; top:12px; border:none; background:#f0e6ff; padding:6px 10px; border-radius:20px; font-size:12px; font-weight:800; cursor:pointer; }
+    #login,#signup{ width:100%; padding:14px; border:none; border-radius:14px; background:linear-gradient(140deg,#3b00ff,#a100ff); color:#fff; font-size:16px; font-weight:1000; cursor:pointer; margin-top:6px; box-shadow:0 6px 18px rgba(106,0,255,.35); }
+    #login:active,#signup:active{ transform:scale(.98); }
+    #login:disabled,#signup:disabled{ opacity:.6; }
+    .or{ display:flex; align-items:center; gap:10px; margin:16px 12px; color:#999; font-size:12px; }
+    .or::before,.or::after{ content:""; flex:1; height:1px; background:#eee; }
+    .google-btn{ width:calc(100% - 24px); margin:0 12px; padding:13px; border:1px solid #ddd; background:#fff; border-radius:14px; font-weight:800; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; }
+    .google-btn img{ width:20px; }
+    .msg{ text-align:center; font-size:13px; min-height:18px; margin-top:10px; font-weight:700; }
+    .msg.error{ color:#e60023; } .msg.success{ color:#0a9d4a; }
+    .tip-box{ background:#fff7e6; border:1px solid #ffe6a8; border-radius:16px; padding:12px; margin:12px; font-size:13px; line-height:1.6; }
+    .features{ display:flex; gap:8px; margin:12px; }
+    .feat{ flex:1; background:#fff; border-radius:16px; padding:12px 6px; text-align:center; box-shadow:0 3px 10px rgba(0,0,0,.05); }
+    .feat b{ display:block; font-size:14px; } .feat span{ font-size:11px; color:#777; }
+    .non-active{ display:none !important; }
+    .footer{ text-align:center; color:#999; font-size:12px; margin-top:14px; }
+  </style>
+</head>
+<body>
+  <div class="login-page">
+    <div class="top-nav"><b>PEARN</b><span>✍️ Blog • 📚 eBook • 💰 Earn</span></div>
+    <div class="cover">
+      <div class="cover-circle"></div><div class="cover-circle2"></div>
+      <div class="logo-area">P</div>
+      <h1>Welcome to Pearn 🔥</h1>
+      <p>Login to read blogs, follow creators & earn</p>
+    </div>
+    <div class="switch-tabs">
+      <button id="tab-login" class="active">Login</button>
+      <button id="tab-signup">Sign Up</button>
+    </div>
+    <div class="features">
+      <div class="feat"><b>📝 Blogs</b><span>Read & Publish</span></div>
+      <div class="feat"><b>📚 eBooks</b><span>Download & Sell</span></div>
+      <div class="feat"><b>💰 Earn</b><span>₦5 per View</span></div>
+    </div>
+    <div class="reg-box" data-aos="fade-up">
+      <p class="reg-title" id="reg-title">Welcome Back 👋</p>
+      <p class="reg-sub" id="reg-sub">Login to continue to Pearn</p>
+      <div class="login-box">
+        <div class="input-wrap"><i class="fa-solid fa-envelope"></i><input type="email" id="login-email" class="info" placeholder="Email"></div>
+        <div class="input-wrap"><i class="fa-solid fa-lock"></i><input type="password" id="login-password" class="info" placeholder="Password"><button type="button" class="show-pass" data-target="login-password">Show</button></div>
+        <button id="login">Login →</button>
+        <p style="text-align:center;font-size:13px"><a href="#" id="forgot-pass" style="color:#6a00ff;text-decoration:none;font-weight:700">Forgot Password?</a></p>
+      </div>
+      <div class="signup-box non-active">
+        <div class="row2">
+          <div class="input-wrap"><i class="fa-solid fa-user"></i><input type="text" id="signup-fname" class="info" placeholder="First Name"></div>
+          <div class="input-wrap"><i class="fa-solid fa-user"></i><input type="text" id="signup-lname" class="info" placeholder="Last Name"></div>
+        </div>
+        <div class="input-wrap"><i class="fa-solid fa-at"></i><input type="text" id="signup-username" class="info" placeholder="Username e.g. @padis"></div>
+        <div class="input-wrap"><i class="fa-solid fa-envelope"></i><input type="email" id="signup-email" class="info" placeholder="Email"></div>
+        <div class="input-wrap"><i class="fa-solid fa-lock"></i><input type="password" id="signup-password" class="info" placeholder="Password (min 6)"><button type="button" class="show-pass" data-target="signup-password">Show</button></div>
+        <div class="input-wrap"><i class="fa-solid fa-phone"></i><input type="number" id="signup-number" class="info" placeholder="Phone Number"></div>
+        <div class="input-wrap"><i class="fa-solid fa-globe"></i>
+          <select name="country" id="signup-country" class="info" style="padding-left:44px">
+            <option value="">-- Select Country --</option>
+            <option value="AF">Afghanistan</option><option value="AL">Albania</option><option value="DZ">Algeria</option><option value="AS">American Samoa</option><option value="AD">Andorra</option><option value="AO">Angola</option><option value="AG">Antigua and Barbuda</option><option value="AR">Argentina</option><option value="AM">Armenia</option><option value="AU">Australia</option><option value="AT">Austria</option><option value="AZ">Azerbaijan</option><option value="BS">Bahamas</option><option value="BH">Bahrain</option><option value="BD">Bangladesh</option><option value="BB">Barbados</option><option value="BY">Belarus</option><option value="BE">Belgium</option><option value="BZ">Belize</option><option value="BJ">Benin</option><option value="BT">Bhutan</option><option value="BO">Bolivia</option><option value="BA">Bosnia and Herzegovina</option><option value="BW">Botswana</option><option value="BR">Brazil</option><option value="BN">Brunei</option><option value="BG">Bulgaria</option><option value="BF">Burkina Faso</option><option value="BI">Burundi</option><option value="CV">Cabo Verde</option><option value="KH">Cambodia</option><option value="CM">Cameroon</option><option value="CA">Canada</option><option value="CF">Central African Republic</option><option value="TD">Chad</option><option value="CL">Chile</option><option value="CN">China</option><option value="CO">Colombia</option><option value="KM">Comoros</option><option value="CG">Congo</option><option value="CR">Costa Rica</option><option value="HR">Croatia</option><option value="CU">Cuba</option><option value="CY">Cyprus</option><option value="CZ">Czechia</option><option value="DK">Denmark</option><option value="DJ">Djibouti</option><option value="DM">Dominica</option><option value="DO">Dominican Republic</option><option value="EC">Ecuador</option><option value="EG">Egypt</option><option value="SV">El Salvador</option><option value="GQ">Equatorial Guinea</option><option value="ER">Eritrea</option><option value="EE">Estonia</option><option value="SZ">Eswatini</option><option value="ET">Ethiopia</option><option value="FJ">Fiji</option><option value="FI">Finland</option><option value="FR">France</option><option value="GA">Gabon</option><option value="GM">Gambia</option><option value="GE">Georgia</option><option value="DE">Germany</option><option value="GH">Ghana</option><option value="GR">Greece</option><option value="GD">Grenada</option><option value="GT">Guatemala</option><option value="GN">Guinea</option><option value="GW">Guinea-Bissau</option><option value="GY">Guyana</option><option value="HT">Haiti</option><option value="HN">Honduras</option><option value="HU">Hungary</option><option value="IS">Iceland</option><option value="IN">India</option><option value="ID">Indonesia</option><option value="IR">Iran</option><option value="IQ">Iraq</option><option value="IE">Ireland</option><option value="IL">Israel</option><option value="IT">Italy</option><option value="JM">Jamaica</option><option value="JP">Japan</option><option value="JO">Jordan</option><option value="KZ">Kazakhstan</option><option value="KE">Kenya</option><option value="KI">Kiribati</option><option value="KP">Korea, North</option><option value="KR">Korea, South</option><option value="KW">Kuwait</option><option value="KG">Kyrgyzstan</option><option value="LA">Laos</option><option value="LV">Latvia</option><option value="LB">Lebanon</option><option value="LS">Lesotho</option><option value="LR">Liberia</option><option value="LY">Libya</option><option value="LI">Liechtenstein</option><option value="LT">Lithuania</option><option value="LU">Luxembourg</option><option value="MG">Madagascar</option><option value="MW">Malawi</option><option value="MY">Malaysia</option><option value="MV">Maldives</option><option value="ML">Mali</option><option value="MT">Malta</option><option value="MH">Marshall Islands</option><option value="MR">Mauritania</option><option value="MU">Mauritius</option><option value="MX">Mexico</option><option value="FM">Micronesia</option><option value="MD">Moldova</option><option value="MC">Monaco</option><option value="MN">Mongolia</option><option value="ME">Montenegro</option><option value="MA">Morocco</option><option value="MZ">Mozambique</option><option value="MM">Myanmar</option><option value="NA">Namibia</option><option value="NR">Nauru</option><option value="NP">Nepal</option><option value="NL">Netherlands</option><option value="NZ">New Zealand</option><option value="NI">Nicaragua</option><option value="NE">Niger</option><option value="NG" selected>Nigeria 🇳🇬</option><option value="MK">North Macedonia</option><option value="NO">Norway</option><option value="OM">Oman</option><option value="PK">Pakistan</option><option value="PW">Palau</option><option value="PA">Panama</option><option value="PG">Papua New Guinea</option><option value="PY">Paraguay</option><option value="PE">Peru</option><option value="PH">Philippines</option><option value="PL">Poland</option><option value="PT">Portugal</option><option value="QA">Qatar</option><option value="RO">Romania</option><option value="RU">Russia</option><option value="RW">Rwanda</option><option value="KN">Saint Kitts and Nevis</option><option value="LC">Saint Lucia</option><option value="VC">Saint Vincent and the Grenadines</option><option value="WS">Samoa</option><option value="SM">San Marino</option><option value="ST">Sao Tome and Principe</option><option value="SA">Saudi Arabia</option><option value="SN">Senegal</option><option value="RS">Serbia</option><option value="SC">Seychelles</option><option value="SL">Sierra Leone</option><option value="SG">Singapore</option><option value="SK">Slovakia</option><option value="SI">Slovenia</option><option value="SB">Solomon Islands</option><option value="SO">Somalia</option><option value="ZA">South Africa</option><option value="SS">South Sudan</option><option value="ES">Spain</option><option value="LK">Sri Lanka</option><option value="SD">Sudan</option><option value="SR">Suriname</option><option value="SE">Sweden</option><option value="CH">Switzerland</option><option value="SY">Syria</option><option value="TJ">Tajikistan</option><option value="TZ">Tanzania</option><option value="TH">Thailand</option><option value="TL">Timor-Leste</option><option value="TG">Togo</option><option value="TO">Tonga</option><option value="TT">Trinidad and Tobago</option><option value="TN">Tunisia</option><option value="TR">Turkey</option><option value="TM">Turkmenistan</option><option value="TV">Tuvalu</option><option value="UG">Uganda</option><option value="UA">Ukraine</option><option value="AE">United Arab Emirates</option><option value="GB">United Kingdom</option><option value="US">United States</option><option value="UY">Uruguay</option><option value="UZ">Uzbekistan</option><option value="VU">Vanuatu</option><option value="VA">Vatican City</option><option value="VE">Venezuela</option><option value="VN">Vietnam</option><option value="YE">Yemen</option><option value="ZM">Zambia</option><option value="ZW">Zimbabwe</option>
+          </select>
+        </div>
+        <label style="font-size:12px;color:#777;display:flex;gap:6px;align-items:flex-start"><input type="checkbox" id="agree" checked> I agree to Pearn Terms & Privacy. I be 13+.</label>
+        <button id="signup">Create Account 🚀</button>
+      </div>
+      <p id="auth-msg" class="msg"></p>
+    </div>
+    <div class="or">OR CONTINUE WITH</div>
+    <button class="google-btn" id="google-btn"><img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"> Continue with Google</button>
+    <div class="tip-box">🔒 <b>Safe:</b> Your password dey encrypted for Firebase. Pearn no go see am. Never share OTP / PIN with anybody claiming to be Pearn.</div>
+    <p class="footer">© 2026 Pearn • Made for Africa ❤️</p>
+  </div>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>AOS.init({duration:800, once:true});</script>
+<script type="module">
+  import { auth, signup, login, onUser, db } from "./firebase.js";
+  import { GoogleAuthProvider, signInWithPopup, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+  import { doc, setDoc, serverTimestamp } from "./firebase.js";
+  const msg = document.getElementById("auth-msg");
+  const showMsg = (t, isErr=false)=>{ msg.textContent = t; msg.className = "msg " + (isErr ? "error" : "success"); };
+  onUser((user)=>{ if(user) location.replace("index.html"); });
+  let mode = "login";
+  const tabLogin = document.getElementById("tab-login");
+  const tabSignup = document.getElementById("tab-signup");
+  function setMode(m){
+    mode = m;
+    tabLogin.classList.toggle("active", m==="login");
+    tabSignup.classList.toggle("active", m==="signup");
+    document.querySelector(".login-box").classList.toggle("non-active", m!=="login");
+    document.querySelector(".signup-box").classList.toggle("non-active", m!=="signup");
+    document.getElementById("reg-title").textContent = m==="login" ? "Welcome Back 👋" : "Create Account 🎉";
+    document.getElementById("reg-sub").textContent = m==="login" ? "Login to continue to Pearn" : "Join Pearn - Read, Write & Earn";
+    AOS.refreshHard();
+  }
+  tabLogin.onclick = ()=> setMode("login");
+  tabSignup.onclick = ()=> setMode("signup");
+  document.querySelectorAll(".show-pass").forEach(btn=>{
+    btn.onclick = ()=>{
+      const inp = document.getElementById(btn.dataset.target);
+      const isPass = inp.type === "password";
+      inp.type = isPass ? "text" : "password";
+      btn.textContent = isPass ? "Hide" : "Show";
+    };
+  });
+  document.getElementById("login").onclick = async ()=>{
+    const email = document.getElementById("login-email").value.trim();
+    const pass = document.getElementById("login-password").value;
+    if(!email || !pass) return showMsg("Enter email + password", true);
+    try{
+      document.getElementById("login").textContent = "Logging in... ⏳";
+      document.getElementById("login").disabled = true;
+      await login(email, pass);
+      showMsg("✅ Login success! Going to Pearn...");
+      setTimeout(()=> location.replace("index.html"), 800);
+    }catch(e){
+      showMsg("❌ " + e.message.replace("Firebase: ", ""), true);
+      document.getElementById("login").textContent = "Login →";
+      document.getElementById("login").disabled = false;
+    }
+  };
+  document.getElementById("signup").onclick = async ()=>{
+    const email = document.getElementById("signup-email").value.trim();
+    const pass = document.getElementById("signup-password").value;
+    const fname = document.getElementById("signup-fname").value.trim();
+    const lname = document.getElementById("signup-lname").value.trim();
+    const username = document.getElementById("signup-username").value.trim() || "@" + (fname||"user").toLowerCase();
+    const phone = document.getElementById("signup-number").value.trim();
+    const country = document.getElementById("signup-country").value;
+    if(!fname || !email || !pass) return showMsg("Fill First Name, Email, Password", true);
+    if(pass.length < 6) return showMsg("Password must be 6+ characters", true);
+    if(!document.getElementById("agree").checked) return showMsg("Agree to Terms first", true);
+    try{
+      document.getElementById("signup").textContent = "Creating account... ⏳";
+      document.getElementById("signup").disabled = true;
+      const user = await signup(email, pass, { username: username.startsWith("@")?username:"@"+username, firstName: fname, lastName: lname });
+      await setDoc(doc(db, "users", user.uid), { phone, country }, { merge: true });
+      showMsg("🎉 Account created! Welcome " + fname + " - Going to Pearn...");
+      setTimeout(()=> location.replace("index.html"), 1000);
+    }catch(e){
+      showMsg("❌ " + e.message.replace("Firebase: ", ""), true);
+      document.getElementById("signup").textContent = "Create Account 🚀";
+      document.getElementById("signup").disabled = false;
+    }
+  };
+  document.getElementById("forgot-pass").onclick = async (e)=>{
+    e.preventDefault();
+    const email = document.getElementById("login-email").value.trim();
+    if(!email) return showMsg("Enter your email first, then click Forgot", true);
+    try{ await sendPasswordResetEmail(auth, email); showMsg("✅ Reset link sent to " + email); }
+    catch(err){ showMsg("❌ " + err.message, true); }
+  };
+  document.getElementById("google-btn").onclick = async ()=>{
+    try{
+      const provider = new GoogleAuthProvider();
+      const cred = await signInWithPopup(auth, provider);
+      await setDoc(doc(db, "users", cred.user.uid), { email: cred.user.email, username: "@" + (cred.user.displayName||"user").toLowerCase().replace(/\s+/g,""), firstName: cred.user.displayName?.split(" ")[0]||"", lastName: cred.user.displayName?.split(" ")[1]||"", role: "blogger", balance: 0, totalViews: 0, totalBlogs: 0, createdAt: serverTimestamp() }, { merge: true });
+      showMsg("✅ Google login success!");
+      setTimeout(()=> location.replace("index.html"), 800);
+    }catch(e){ showMsg("❌ " + e.message, true); }
+  };
+  document.getElementById("login-password")?.addEventListener("keydown", e=>{ if(e.key==="Enter") document.getElementById("login").click(); });
+  document.getElementById("signup-password")?.addEventListener("keydown", e=>{ if(e.key==="Enter") document.getElementById("signup").click(); });
+</script>
+</body>
+</html>
